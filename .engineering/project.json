@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Floater.js",
+  "profile": "ui",
+  "documents": [
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "docs/engineering.md"
+  ]
+}
