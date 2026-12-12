@@ -19,6 +19,7 @@ jobs:
             - run: npm ci
             - run: npm test
             - run: npm run build
+            - run: npm run test:dist
     release:
         runs-on: ubuntu-latest
         needs: verify
@@ -57,5 +58,6 @@ jobs:
             - run: npm ci
             - run: npm test
             - run: npm run build
+            - run: npm run test:dist
             - run: npm audit signatures
             - run: npm publish --access public --provenance
