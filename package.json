@@ -32,7 +32,7 @@
                 "default": "./dist/index.mjs"
             },
             "require": {
-                "types": "./dist/index.d.ts",
+                "types": "./dist/cjs/index.d.ts",
                 "default": "./dist/index.cjs"
             }
         }
@@ -42,7 +42,7 @@
     ],
     "scripts": {
         "dev": "vite dev",
-        "build": "vite build && tsc -p tsconfig.build.json",
+        "build": "vite build && tsc -p tsconfig.build.json && node scripts/prepare-dist-types.mjs",
         "test": "vitest run",
         "lint": "eslint src tests --ext .ts",
         "test:dist": "node scripts/test-dist-exports.mjs",
