@@ -4,6 +4,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.13] - 2026-12-12
+
+### Fixed
+
+- Resolve CommonJS TypeScript declarations through the package entry point.
+
 ## [1.0.11] - 2026-05-16
 
 ### Added
