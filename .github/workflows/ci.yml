@@ -3,17 +3,42 @@ name: CI
 on:
     push:
         branches:
-            - '**'
+            - main
     pull_request:
+        types:
+            - opened
+            - reopened
+            - synchronize
+            - ready_for_review
+    workflow_dispatch:
 
 permissions:
     contents: read
 
 jobs:
     checks:
+        # GitHub accepts skipped jobs as required checks, so Draft jobs need a different name.
+        name: >-
+            ${{ github.event_name == 'pull_request' &&
+                (toJSON(github.event.pull_request.draft) == 'false' && 'Floater.js PR verification' || 'Floater.js draft') ||
+                (github.event_name == 'workflow_dispatch' && 'Floater.js diagnostics' || 'Floater.js main verification') }}
+        if: ${{ github.event_name != 'pull_request' || toJSON(github.event.pull_request.draft) == 'false' }}
+        concurrency:
+            group: >-
+                ${{ github.event_name == 'pull_request' && github.run_attempt == '1' &&
+                    format('floater-ci-pr-{0}', github.event.pull_request.number) ||
+                    format('floater-ci-run-{0}-{1}', github.run_id, github.run_attempt) }}
+            cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+              with:
+                  ref: ${{ github.sha }}
+                  persist-credentials: false
+            - name: Verify and record the checked-out candidate
+              run: |
+                  test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+                  git show --no-patch --format='Checkout %H tree %T parents %P' HEAD
             - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
               with:
                   node-version: 20
